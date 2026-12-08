@@ -2246,7 +2246,7 @@ function renderProductionReport() {
 function renderProduction() {
   var orders = state.orders || [];
   var cats = [...new Set(orders.map(function(o){return o.category;}).filter(Boolean))];
-  var models = [...new Set(orders.map(function(o){return o.product;}).filter(Boolean))];
+  var models = [...new Set(orders.map(function(o){return o.product;}).filter(Boolean))].sort(function(a,b){return String(a).trim().localeCompare(String(b).trim(),'uk',{numeric:true,sensitivity:'base'});});
   var filterCat = window._prodFilterCat || '';
   var filterModel = window._prodFilterModel || '';
   var doneSort = window._prodDoneSort;
@@ -2872,7 +2872,7 @@ function hideAuth() {
         var opSet=[]; var seen={};
         orders.forEach(function(o){ (o.operations||[]).forEach(function(op){ if(op.workshop && !seen[op.workshop]){ seen[op.workshop]=1; opSet.push(op.workshop);} }); });
         if(!seen[RECV]){ opSet.push(RECV); seen[RECV]=1; }
-        var models = Array.from(new Set(orders.map(function(o){return o.product;}).filter(Boolean)));
+        var models = Array.from(new Set(orders.map(function(o){return o.product;}).filter(Boolean))).sort(function(a,b){return String(a).trim().localeCompare(String(b).trim(),'uk',{numeric:true,sensitivity:'base'});});
         var filterOp = window._prodFilterOp || '';
         var filterModel = window._prodFilterModel || '';
         var doneSort = window._prodDoneSort;
